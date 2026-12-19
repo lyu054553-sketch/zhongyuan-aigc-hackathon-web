@@ -1,0 +1,38 @@
+# OS & Finder caches
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+
+# Credentials & environment secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*credentials*.json
+*secret*.json
+id_rsa
+id_ed25519
+
+# Editor & IDE caches
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build caches & logs
+__pycache__/
+*.py[cod]
+node_modules/
+*.log
+.cache/
+
+# Generated standalone bundle (regenerate via: python3 scripts/build-standalone.py)
+dist/
+中源AIGC黑客松介绍_单文件直发版.html

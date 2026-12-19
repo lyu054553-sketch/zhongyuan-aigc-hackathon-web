@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中源 AIGC 黑客松 · 让每个想法拍成片、做成作品</title>
+  <meta name="description" content="中源 AIGC 黑客松活动介绍：AIGC 影像导演与 Vibe Coding 创意双赛道，观看孩子们亲手创作的 8 部真实 AIGC 作品，探索电影节式结业首映体验。">
+  <link rel="icon" type="image/png" href="assets/images/logo-zhongyuan.png">
+  <link rel="stylesheet" href="assets/vendor/phosphor/regular/style.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/fill/style.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Single-line Navigation -->
+  <header class="site-nav" id="siteNav">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand" aria-label="中源 AIGC 黑客松首页">
+        <img src="assets/images/logo-zhongyuan.png" alt="中源黑客松标志">
+        <span class="nav-brand-sub">AIGC 黑客松</span>
+      </a>
+
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="#cinema">孩子们的作品</a></li>
+          <li><a href="#tracks">双赛道玩法</a></li>
+          <li><a href="#highlights">活动亮点</a></li>
+          <li><a href="#festival">电影节颁奖</a></li>
+          <li><a href="#formats">活动形态</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">把活动带进校园</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false">
+          <i class="ph ph-list" style="font-size: 20px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#cinema">孩子们的作品</a>
+    <a href="#tracks">双赛道玩法</a>
+    <a href="#highlights">活动亮点</a>
+    <a href="#festival">电影节颁奖</a>
+    <a href="#formats">活动形态</a>
+    <a href="#contact" class="btn btn-primary">把活动带进校园</a>
+  </div>
+
+  <main id="top">
+    <!-- Section 1: Asymmetric Split Hero -->
+    <section class="hero">
+      <canvas class="hero-canvas" id="heroParticles" aria-hidden="true"></canvas>
+      <div class="hero-aura" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title hero-enter">
+            让每个想法，<br><span class="accent-word">拍成片</span>、做成作品
+          </h1>
+          <p class="hero-sub hero-enter">
+            中源 AIGC 黑客松面向学校、营地与青少年共创者：从 AI 电影短片到 Vibe Coding 互动网页，带孩子亲手完成人生第一部作品首映。
+          </p>
+          <div class="hero-cta-group hero-enter">
+            <a href="#cinema" class="btn btn-primary">
+              <i class="ph-fill ph-play-circle" style="font-size: 18px;"></i>
+              观看孩子们的作品
+            </a>
+            <a href="#contact" class="btn btn-secondary">把活动带进校园</a>
+          </div>
+        </div>
+
+        <div class="hero-stage hero-enter">
+          <div class="hero-frame">
+            <video
+              id="heroReel"
+              src="assets/videos/festival-opening.mp4"
+              poster="assets/images/hero-whale.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="hero-frame-scrim"></div>
+            <div class="hero-frame-bar">
+              <div class="hero-reel-meta">
+                <span class="hero-reel-title">中源 AIGC 黑客松 · 结业首映礼氛围示例</span>
+                <span class="hero-reel-note">向下浏览，立即播放全部 27 段孩子们亲手拍出来的真实 AIGC 短片</span>
+              </div>
+              <div class="hero-reel-controls">
+                <button class="icon-btn" id="heroMuteBtn" type="button" aria-label="切换声音" title="切换声音">
+                  <i class="ph ph-speaker-slash" style="font-size: 18px;"></i>
+                </button>
+                <button class="icon-btn" id="heroPauseBtn" type="button" aria-label="暂停或播放" title="暂停或播放">
+                  <i class="ph ph-pause" style="font-size: 18px;"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Student AIGC Video Cinema Theater (Lead Showcase) -->
+    <section class="section section-tint" id="cinema">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">STUDENT AIGC THEATER</span>
+          <h2 class="section-title">先看作品：孩子们亲手拍出来的 27 部 AI 短片</h2>
+          <p class="section-lead">
+            完整收录 20 支少年创作团队的 27 段 AIGC 影像作品，涵盖西湖寻宝、七部《四时俗韵》节气系列、3D 无人机拆解、像素游戏与 AI 助学智能体。
+          </p>
+        </div>
+
+        <!-- Featured Cinema Stage -->
+        <div class="cinema-layout reveal-up">
+          <div class="cinema-stage-card" id="cinemaStage">
+            <div class="cinema-ambient-bg" id="cinemaAmbientBg" style="background-image: url('assets/posters/2B_01.jpg');"></div>
+            <video
+              id="mainCinemaVideo"
+              class="cinema-video"
+              src="assets/videos/2B_01.mp4"
+              poster="assets/posters/2B_01.jpg"
+              controls
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="cinema-play-overlay" id="cinemaPlayOverlay" role="button" tabindex="0" aria-label="点击播放当前学生作品视频">
+              <div class="play-disc">
+                <i class="ph-fill ph-play" style="margin-left: 3px;"></i>
+              </div>
+              <span class="play-hint" id="cinemaOverlayLabel">点击播放《云间寻璞 · 第 1 集》</span>
+            </div>
+          </div>
+
+          <aside class="cinema-info-panel" aria-live="polite">
+            <div>
+              <div class="cinema-meta-top">
+                <span class="cinema-group-tag" id="infoGroup">2B 小队 · 文化与历史</span>
+                <span class="cinema-duration" id="infoDuration">00:27 · 横屏 16:9</span>
+              </div>
+              <h3 class="cinema-work-title" id="infoTitle">云间寻璞</h3>
+              <p class="cinema-work-desc" id="infoDesc">
+                以西湖山水与文物寻访为灵感，学生团队先用 AIGC 生成古物发现短片，再同步搭建可探索的文物收集与数字化修复解谜网页。
+              </p>
+              <div class="cinema-work-tags" id="infoTags">
+                <span class="tag-chip">AIGC 叙事短片</span>
+                <span class="tag-chip">文物修复解谜</span>
+                <span class="tag-chip">传统文化</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="cinema-panel-actions">
+                <button class="btn btn-primary btn-sm" id="openLightboxBtn" type="button">
+                  <i class="ph ph-corners-out" style="font-size: 16px;"></i>
+                  全屏剧场观看
+                </button>
+                <a class="btn btn-secondary btn-sm" id="infoLiveLink" href="https://demo1.orionsheep.com/w/2B/" target="_blank" rel="noopener noreferrer">
+                  体验该队互动网站
+                  <i class="ph ph-arrow-up-right" style="font-size: 15px;"></i>
+                </a>
+              </div>
+              <p class="cinema-provenance">
+                作品展示引自参考案例：杭州 AI 创造营学员展厅（demo.orionsheep.com）。
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filter-bar">
+          <div class="filter-pills" id="videoFilters" role="tablist" aria-label="按主题筛选学生视频">
+            <button class="filter-pill active" data-filter="all" type="button">全部作品 (27)</button>
+            <button class="filter-pill" data-filter="culture" type="button">文化与历史 (10)</button>
+            <button class="filter-pill" data-filter="game" type="button">游戏与交互 (8)</button>
+            <button class="filter-pill" data-filter="ai" type="button">AI 与生活 (5)</button>
+            <button class="filter-pill" data-filter="tech" type="button">科技与科普 (2)</button>
+            <button class="filter-pill" data-filter="drama" type="button">社会与悬疑 (2)</button>
+          </div>
+          <span class="filter-tip">点击任意海报切换银幕影片，全屏模式支持键盘左右键切集</span>
+        </div>
+
+        <!-- 8 Real Student Video Cards -->
+        <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Dual Tracks & Creative Journey -->
+    <section class="section" id="tracks">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">两大共创赛道：当一回小导演与产品经理</h2>
+          <p class="section-lead">
+            不是枯燥地背提示词或写代码，而是让孩子围绕自己热爱的主题，用 AI 把脑海里的画面拍出来、把点子做成能玩的网页。
+          </p>
+        </div>
+
+        <div class="track-switcher reveal-up">
+          <div class="track-tabs" role="tablist" aria-label="活动赛道切换">
+            <button class="track-btn active" data-track="aigc" type="button" role="tab" aria-selected="true">
+              <div class="track-code">TRACK A</div>
+              <div class="track-name">AIGC 影像导演</div>
+              <p class="track-desc">
+                从故事构思、角色定妆、分镜脚本到镜头运镜与配乐成片。孩子学会像导演一样做审美判断与节奏取舍，亲手交付一部大银幕短片。
+              </p>
+            </button>
+
+            <button class="track-btn" data-track="vibe" type="button" role="tab" aria-selected="false">
+              <div class="track-code">TRACK B</div>
+              <div class="track-name">Vibe Coding 创意造物</div>
+              <p class="track-desc">
+                用自然语言与 AI 对话协作，做出个人数字主页、互动科普馆、像素冒险小游戏或专属 AI 学习伙伴，现场点开就能邀请大家体验。
+              </p>
+            </button>
+          </div>
+
+          <div class="track-visual-stage">
+            <img id="trackVisualImg" class="track-visual-img" src="assets/images/track-aigc.jpg" alt="AIGC 影像导演赛道视觉">
+            <div class="track-visual-caption">
+              <strong id="trackVisualTitle">Track A · 把脑海里的故事拍成电影</strong>
+              <span id="trackVisualDesc">从第一张视觉设定图到完整短片，每一步都由孩子主导创意方向与镜头选择。</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 5-Step Creative Journey -->
+        <div class="pipeline-box reveal-up">
+          <div class="pipeline-head">
+            <h3>一个念头，如何一步步变成大银幕作品</h3>
+            <span>点击下方阶段，体验孩子的创作旅程</span>
+          </div>
+
+          <div class="pipeline-progress-track" aria-hidden="true">
+            <div class="pipeline-progress-fill" id="pipelineFill"></div>
+          </div>
+
+          <div class="pipeline-steps" id="pipelineSteps">
+            <button class="step-node active" data-step="0" type="button">
+              <div class="step-num">STEP 01</div>
+              <div class="step-title">灵感立意</div>
+              <div class="step-mini">确定主角与故事</div>
+            </button>
+            <button class="step-node" data-step="1" type="button">
+              <div class="step-num">STEP 02</div>
+              <div class="step-title">视觉定妆</div>
+              <div class="step-mini">探索风格与画风</div>
+            </button>
+            <button class="step-node" data-step="2" type="button">
+              <div class="step-num">STEP 03</div>
+              <div class="step-title">分镜叙事</div>
+              <div class="step-mini">排布剧情与台词</div>
+            </button>
+            <button class="step-node" data-step="3" type="button">
+              <div class="step-num">STEP 04</div>
+              <div class="step-title">导演运镜</div>
+              <div class="step-mini">景别切换与动态</div>
+            </button>
+            <button class="step-node" data-step="4" type="button">
+              <div class="step-num">STEP 05</div>
+              <div class="step-title">成片首映</div>
+              <div class="step-mini">配乐打磨与登台</div>
+            </button>
+          </div>
+
+          <div class="pipeline-detail" id="pipelineDetail" aria-live="polite">
+            <div>
+              <div class="pipeline-detail-title" id="pipeDetailTitle">01 灵感立意：先想清楚要讲一个什么故事</div>
+              <p class="pipeline-detail-desc" id="pipeDetailDesc">
+                告别漫无目的地让 AI 乱生成。小伙伴们一起头脑风暴，定下最打动自己的主题、主角形象和故事核心，真正把创作主动权握在手里。
+              </p>
+            </div>
+            <div class="pipeline-deliverable">
+              <div class="pipeline-deliverable-label">孩子在这个阶段的收获</div>
+              <div class="pipeline-deliverable-text" id="pipeDetailOut">专属故事设定卡：明确主角、世界观与小队创意分工</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Asymmetric 3-Cell Highlights Bento -->
+    <section class="section section-tint" id="highlights">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">为什么学校、孩子与家长都喜欢这场活动</h2>
+          <p class="section-lead">
+            不讲空洞的未来口号，让每个孩子带着能播放、能互动、敢上台分享的真实作品回家。
+          </p>
+        </div>
+
+        <div class="value-bento">
+          <article class="bento-cell bento-cell-visual reveal-up">
+            <div class="bento-bg" aria-hidden="true"></div>
+            <div class="bento-inner">
+              <div>
+                <div class="bento-role"><i class="ph-fill ph-sparkle"></i> 孩子的蜕变</div>
+                <h3 class="bento-title">从“玩 AI 工具”升级为“真正的创作者”</h3>
+              </div>
+              <ul class="bento-list">
+                <li><i class="ph-fill ph-check-circle"></i><span>零基础也能上手，第一天就能看见自己的首个作品</span></li>
+                <li><i class="ph-fill ph-check-circle"></i><span>在不断修改、筛选与推翻中锻炼审美与逻辑判断</span></li>
+                <li><i class="ph-fill ph-check-circle"></i><span>走上路演台面对真实观众讲解创意，收获满满自信</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="bento-cell bento-cell-tinted reveal-up">
+            <div class="bento-inner">
+              <div>
+                <div class="bento-role"><i class="ph-fill ph-film-slate"></i> 沉浸式团队协作</div>
+                <h3 class="bento-title">像一支微型工作室一样并肩作战</h3>
+              </div>
+              <ul class="bento-list">
+                <li><i class="ph-fill ph-check-circle"></i><span>导演、编剧、视觉与产品角色自然分工协作</span></li>
+                <li><i class="ph-fill ph-check-circle"></i><span>一线科技与 AI 创作导师现场陪伴启发灵感</span></li>
+                <li><i class="ph-fill ph-check-circle"></i><span>跨学科融合人文、历史、物理、艺术与表达</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="bento-cell bento-cell-gridbg reveal-up">
+            <div class="bento-inner">
+              <div>
+                <div class="bento-role"><i class="ph-fill ph-trophy"></i> 看得见的活动成果</div>
+                <h3 class="bento-title">自带线上展厅与结业首映仪式感</h3>
+              </div>
+              <ul class="bento-list">
+                <li><i class="ph-fill ph-check-circle"></i><span>全员作品收录进专属线上展厅，方便家长随时转发</span></li>
+                <li><i class="ph-fill ph-check-circle"></i><span>结业日化身电影节红毯首映与大屏颁奖典礼</span></li>
+                <li><i class="ph-fill ph-check-circle"></i><span>为学校科技节、研学营留下高质量可传播内容资产</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive Film Festival Awards Showcase -->
+    <section class="section" id="festival">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">YOUTH AI FILM FESTIVAL</span>
+          <h2 class="section-title">结业高光：把孩子的作品送上电影节大银幕</h2>
+          <p class="section-lead">
+            每场活动的压轴时刻，都是一场真正属于少年的作品首映礼。多维度荣誉体系让擅长故事、审美、技术或情感表达的孩子都能被郑重看见。
+          </p>
+        </div>
+
+        <div class="ceremony-grid reveal-up">
+          <!-- Interactive Ceremony Preview Stage -->
+          <div class="ceremony-stage" id="ceremonyStage">
+            <div class="ceremony-stage-bg" id="ceremonyBg" aria-hidden="true"></div>
+            <div class="ceremony-stage-scrim" aria-hidden="true"></div>
+            <canvas class="ceremony-confetti" id="confettiCanvas" aria-hidden="true"></canvas>
+
+            <div class="ceremony-top">
+              <div class="route-pills" role="tablist" aria-label="首映礼场景切换">
+                <button class="route-pill active" data-scene="ceremony" type="button">大屏颁奖时刻</button>
+                <button class="route-pill" data-scene="showcase" type="button">作品海报展厅</button>
+                <button class="route-pill" data-scene="premiere" type="button">开场灯光首映</button>
+              </div>
+              <button class="btn btn-primary btn-sm" id="revealNextBtn" type="button">
+                <i class="ph-fill ph-sparkle" style="font-size: 16px;"></i>
+                模拟揭晓下一奖项
+              </button>
+            </div>
+
+            <div class="ceremony-center" aria-live="polite">
+              <div class="award-badge-en" id="stageAwardEn">GRAND AWARD</div>
+              <h3 class="award-title-zh" id="stageAwardZh">小小大导演奖</h3>
+              <p class="award-criteria" id="stageAwardDesc">最高荣誉，在全场灯光与欢呼中逐组揭晓，致敬完整驾驭故事与 AI 镜头语言的创作团队。</p>
+              <span class="award-quota" id="stageAwardQuota">荣誉席位按参营规模定制</span>
+            </div>
+
+            <div class="ceremony-bottom">
+              <span class="ceremony-route-desc" id="stageRouteDesc">专属电影节展映系统支持全场高清大屏播映与沉浸式揭奖仪式，给孩子难忘的舞台记忆。</span>
+              <span class="cinema-duration">点击右侧任意奖项即可预览大屏效果</span>
+            </div>
+          </div>
+
+          <!-- 6 Awards Cards -->
+          <div class="awards-panel">
+            <div>
+              <h3 class="awards-panel-title">六大多元荣誉方向（点击预览揭晓动效）</h3>
+              <div class="awards-grid" id="awardsGrid" style="margin-top: 16px;"></div>
+            </div>
+            <p class="awards-footnote">
+              奖项名称与评选维度可根据学校、营地或合作主题专属定制。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Flexible Formats + Zhongyuan 2026 Impact Proof -->
+    <section class="section section-tint" id="formats">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">两种活动形态，适配不同场景与时长</h2>
+          <p class="section-lead">
+            无论是寒暑假五天深度营，还是校园科技节与周末两天极客挑战，都能让每位参与者满载作品而归。
+          </p>
+        </div>
+
+        <div class="schedule-controls">
+          <div class="segmented-toggle" role="tablist" aria-label="切换活动形态">
+            <button class="seg-btn active" data-plan="fiveDay" type="button" role="tab" aria-selected="true">五天深度共创营</button>
+            <button class="seg-btn" data-plan="weekend" type="button" role="tab" aria-selected="false">周末两天挑战赛</button>
+          </div>
+          <span class="schedule-note" id="scheduleNote">适合寒暑假研学营与夏冬令营，体验完整个人创作 + 企业参访 + 团队黑客松</span>
+        </div>
+
+        <div class="schedule-grid" id="scheduleGrid"></div>
+      </div>
+    </section>
+
+    <!-- Zhongyuan 2026 Creator Network Trust Band -->
+    <section class="metrics-band" aria-label="关于中源黑客松">
+      <div class="metrics-bg" aria-hidden="true"></div>
+      <div class="metrics-scrim" aria-hidden="true"></div>
+      <div class="container metrics-content">
+        <div class="metrics-intro">
+          <h2 class="metrics-heading">由中源黑客松发起：用真实作品连接下一代创造者</h2>
+          <span class="metrics-caption">2026 年度活动真实足迹 · 覆盖多所高校站、开发者社区与青少年共创活动</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-item reveal-up">
+            <div class="metric-value" data-count="500" data-suffix="+">500+</div>
+            <div class="metric-label">位创造者现场共创</div>
+          </div>
+          <div class="metric-item reveal-up">
+            <div class="metric-value" data-count="59" data-suffix=" 件">59 件</div>
+            <div class="metric-label">诞生完整参评作品</div>
+          </div>
+          <div class="metric-item reveal-up">
+            <div class="metric-value" data-count="45" data-suffix=" 个">45 个</div>
+            <div class="metric-label">现场可运行 Demo</div>
+          </div>
+          <div class="metric-item reveal-up">
+            <div class="metric-value" data-count="1103" data-suffix=" 张">1,103 张</div>
+            <div class="metric-label">真实观众喜爱投票</div>
+          </div>
+          <div class="metric-item reveal-up">
+            <div class="metric-value" data-count="12" data-suffix=" 个">12 个</div>
+            <div class="metric-label">活动足迹与联名地区</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Closing CTA & Official QR Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="closing-card reveal-up">
+          <div>
+            <h2 class="section-title">把下一场作品首映，<br>带进你的学校或营地</h2>
+            <p class="section-lead">
+              告诉我们你的学段、人数与期望时间，中源团队将为你定制专属的 AIGC 黑客松共创主题与展映方案。
+            </p>
+            <ol class="closing-steps">
+              <li><span class="closing-step-num">01</span><span>沟通参与学段、预计人数与心仪活动主题</span></li>
+              <li><span class="closing-step-num">02</span><span>选定五天深度营或周末两天挑战赛玩法</span></li>
+              <li><span class="closing-step-num">03</span><span>定制专属作品展厅与结业电影节颁奖礼</span></li>
+            </ol>
+            <div class="closing-actions">
+              <button class="btn btn-primary" id="copyBriefBtn" type="button">
+                <i class="ph ph-copy" style="font-size: 17px;"></i>
+                复制合作咨询模板
+              </button>
+              <span class="copy-toast" id="copyToast" role="status">已复制到剪贴板，扫码发送即可</span>
+            </div>
+          </div>
+
+          <div class="qr-grid">
+            <div class="qr-box">
+              <div class="qr-img-frame">
+                <img src="assets/images/qr-wechat.png" alt="中源黑客松官方公众号二维码">
+              </div>
+              <div class="qr-label">关注官方公众号</div>
+              <div class="qr-sub">浏览往期精彩活动回顾</div>
+            </div>
+            <div class="qr-box">
+              <div class="qr-img-frame">
+                <img src="assets/images/qr-community.png" alt="中源黑客松合作对接二维码">
+              </div>
+              <div class="qr-label">扫码对接合作</div>
+              <div class="qr-sub">定制你的下一期 AIGC 黑客松</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/logo-zhongyuan.png" alt="中源黑客松">
+        <span style="font-size: 13px; color: var(--text-secondary);">中源 AIGC 黑客松 · 活动介绍</span>
+      </div>
+      <p class="footer-meta">
+        部分学生 AIGC 影片与互动站点展示引自杭州 AI 创造营参考案例（demo.orionsheep.com），活动细节可按学校与营地需求灵活定制。
+      </p>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Video Lightbox -->
+  <div class="lightbox" id="videoLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <div class="lightbox-title" id="lightboxTitle">正在放映</div>
+        <div class="lightbox-controls">
+          <button class="icon-btn" id="lbPrevBtn" type="button" aria-label="上一部作品" title="上一部">
+            <i class="ph ph-caret-left" style="font-size: 18px;"></i>
+          </button>
+          <button class="icon-btn" id="lbNextBtn" type="button" aria-label="下一部作品" title="下一部">
+            <i class="ph ph-caret-right" style="font-size: 18px;"></i>
+          </button>
+          <button class="icon-btn" id="lbCloseBtn" type="button" aria-label="关闭剧场模式" title="关闭 (Esc)">
+            <i class="ph ph-x" style="font-size: 18px;"></i>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-media">
+        <video id="lightboxVideo" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="lightbox-foot">
+        <span id="lightboxDesc"></span>
+        <a id="lightboxLink" href="#" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">
+          体验该队互动网站 ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP + ScrollTrigger (本地化零外网依赖) -->
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
